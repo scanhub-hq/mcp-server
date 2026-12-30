@@ -1,0 +1,53 @@
+{
+  "name": "@scanhub/mcp-server",
+  "version": "1.0.2",
+  "description": "ScanHub stdio MCP server — JSON-RPC 2.0 bridge to https://scanhub.com/api/mcp",
+  "mcpName": "io.github.scanhub-hq/mcp-server",
+  "type": "module",
+  "bin": {
+    "scanhub-mcp": "dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist/index.js",
+    "dist/index.d.ts",
+    "README.md",
+    "server.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/mcp.test.mjs test/pack-audit.test.mjs",
+    "start": "node dist/index.js",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-security",
+    "scanhub"
+  ],
+  "license": "MIT",
+  "homepage": "https://scanhub.com/docs",
+  "bugs": {
+    "url": "https://scanhub.com/security",
+    "email": "security@scanhub.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/scanhub-hq/mcp-server.git"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
